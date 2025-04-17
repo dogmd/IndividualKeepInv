@@ -10,17 +10,17 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
 import static net.minecraft.server.command.CommandManager.literal;
-import static rose.individualkeepinv.KeepInvMap.kim;
 
 public class IKeepInvCommand {
 
+    @SuppressWarnings("unused")
     public static void commandLogic (CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess registryAccess, CommandManager.RegistrationEnvironment environment) {
         dispatcher.register(literal("ikeepinv")
 
                 .then(CommandManager.literal("getdefault")
                         .requires (source -> source.hasPermissionLevel(2))
                                 .executes(ctx -> {
-                                    ctx.getSource().sendMessage(Text.of("The current default state is: " + kim.keepInvDefault));
+                                    ctx.getSource().sendMessage(Text.of("The current default state is: " + KeepInvMap.getInvStates(ctx.getSource().getServer()).keepInvDefault));
                                     return 1;
                                 }))
 
@@ -29,7 +29,7 @@ public class IKeepInvCommand {
                         .then(CommandManager.argument("boolean", BoolArgumentType.bool())
                                 .executes(ctx -> {
                                     boolean bool = BoolArgumentType.getBool(ctx, "boolean");
-                                    KeepInvMap.setDefaultState(bool);
+                                    KeepInvMap.setDefaultState(ctx.getSource().getServer(), bool);
                                     ctx.getSource().sendMessage(Text.of("The default state is now: " + bool));
                                     return 1;
                                 })))
