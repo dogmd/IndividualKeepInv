@@ -33,7 +33,7 @@ public class KeepInvMap extends PersistentState {
     ).apply(instance, KeepInvMap::new));
 
     public static boolean getPlayerState(PlayerEntity player) {
-        var theServer = player.getWorld().getServer();
+        var theServer = player.getEntityWorld().getServer();
 
         if (theServer == null) {
             LOGGER.info("Tried to get player keepInv state but server was null! ({})", player.getName());
@@ -46,7 +46,7 @@ public class KeepInvMap extends PersistentState {
     }
 
     public static void setPlayerState(PlayerEntity player, boolean bool) {
-        var theServer = player.getWorld().getServer();
+        var theServer = player.getEntityWorld().getServer();
 
         if (theServer == null) return;
 
@@ -85,7 +85,7 @@ public class KeepInvMap extends PersistentState {
 
     @SuppressWarnings("unused")
     public static void onJoin(ServerPlayNetworkHandler handler, PacketSender sender, MinecraftServer server) {
-        var theServer = handler.player.getWorld().getServer();
+        var theServer = handler.player.getEntityWorld().getServer();
 
         if (theServer == null) return;
 
@@ -99,7 +99,7 @@ public class KeepInvMap extends PersistentState {
     }
 
     public static void onRespawn(ServerPlayerEntity oldPlayer, ServerPlayerEntity newPlayer, boolean alive) {
-        var theServer = newPlayer.getWorld().getServer();
+        var theServer = newPlayer.getEntityWorld().getServer();
 
         if (theServer == null) return;
 

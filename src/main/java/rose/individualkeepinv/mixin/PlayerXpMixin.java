@@ -13,7 +13,7 @@ public abstract class PlayerXpMixin {
     @Inject(method = "getExperienceToDrop", at = @At("HEAD"), cancellable = true)
     public void onGetExperienceToDrop(CallbackInfoReturnable<Integer> info) {
         PlayerEntity player = ((PlayerEntity) (Object) this); // Getting the "this" instance in the PlayerEntity class
-        if (KeepInvMap.getInvStates(player.getServer()).invStateMap.get(player.getUuid()) || player.isSpectator()) {
+        if (KeepInvMap.getInvStates(player.getEntityWorld().getServer()).invStateMap.get(player.getUuid()) || player.isSpectator()) {
             info.setReturnValue(0);
         }
         else {
